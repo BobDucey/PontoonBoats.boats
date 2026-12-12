@@ -26,6 +26,8 @@ input:focus{border-color:var(--teal-bright)}
 button{width:100%;font-size:19px;font-weight:800;padding:16px;border:0;border-radius:14px;background:var(--teal);color:#06231d;cursor:pointer}
 button[disabled]{opacity:.6;cursor:wait}
 .note{margin:0;text-align:center;font-size:14px;color:var(--dim)}
+.bonus5{margin:6px 0 0;text-align:center;color:var(--gold);font-size:22px;font-weight:800}
+.consent{margin:0;text-align:center;font-size:12px;line-height:1.4;color:var(--dim)}
 .confirm{background:var(--card2);border:1px solid var(--gold);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .confirm[hidden]{display:none}
 .confirm p{margin:0;font-size:16px;line-height:1.45;color:var(--text)}
@@ -87,6 +89,7 @@ button{padding:14px;font-size:18px}
 <div class="brand"><span class="dot"></span>PontoonBoats.boats · Powered by AI Boat Leads</div>
 <div class="card" id="formCard">
 <h1>Free 2026 Miami <span style="color:#fff">Pontoon Boat Buyer’s Guide</span></h1>
+<p class="bonus5">+ a $5 Amazon eGift Card</p>
 <script>(function(){try{var o=new URLSearchParams(location.search).get('offer');if(o)sessionStorage.setItem('offer',o);else o=sessionStorage.getItem('offer');if(o==='brands'){window.OFFER='brands';var h=document.querySelector('h1');h.innerHTML='Compare 2026 Miami <span style="color:#fff">Pontoon Boat Brands</span>';var q=document.getElementById('captSays');if(q)q.textContent='“I compared the top pontoon boat brands side by side so you don’t have to.”';document.title='Compare 2026 Miami Pontoon Boat Brands | '+location.hostname;}}catch(e){}})();</script>
 <div class="ask" id="askStep" hidden>
 <p class="q">Download Now?</p>
@@ -101,7 +104,8 @@ button{padding:14px;font-size:18px}
 <p class="err" id="err" role="alert"></p>
 <div class="confirm" id="confirmBox" hidden><p id="confirmText"></p><div class="cbtns"><button type="button" class="alt" id="fixBtn">Fix my email</button><button type="button" id="yesBtn">Yes, send it</button></div></div>
 <button type="submit" id="go">Get My Guide Now</button>
-<p class="note">Free. We’ll also email you a copy.</p>
+<p class="note">Free, plus a $5 Amazon eGift Card sent to your email.</p>
+<p class="consent">By submitting, you agree that boat dealers, insurers, lenders and boat clubs may contact you about your boat purchase.</p>
 </div>
 </form>
 <form id="nameForm" novalidate hidden>
