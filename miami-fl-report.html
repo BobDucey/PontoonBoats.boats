@@ -176,7 +176,7 @@ if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { fail('Please enter a valid e
 go.disabled = true; go.textContent = 'Checking…';
 post({ action: 'check', email: email }).then(function (c) {
 if (!c || !c.ok) return showProblem(c);
-if (c.verified) return submitForm(name, email);
+if (c.verified) { VERIFIED = true; return submitForm(name, email); }
 go.disabled = false; go.textContent = GO_LABEL;
 confirmText.textContent = "We couldn't confirm " + email + '. Is it right?';
 confirmBox.hidden = false; go.style.display = 'none'; ev_('confirm_shown', email);
@@ -199,7 +199,7 @@ if (r && (r.reason === 'invalid' || r.reason === 'domain' || r.reason === 'forma
 return fail('Something went wrong. Please try again.');
 }
 
-var leadId = null;
+var leadId = null, VERIFIED = false;
 function askName(r, email) {
 leadId = r.lead_id || null;
 form.hidden = true; document.getElementById('mailNote').hidden = true;
@@ -238,7 +238,7 @@ post({ action: 'form', name_later: true, hp: (document.getElementById('hp_field'
 .then(function (r) {
 if (!r || !r.ok) return showProblem(r);
 ev_('success', MODE + (window.OFFER ? '|offer=' + window.OFFER : ''));
-try { if (window.gtag) window.gtag('event', 'conversion', { send_to: CONVERSION }); } catch (e) {}
+try { if (VERIFIED && window.gtag) window.gtag('event', 'conversion', { send_to: CONVERSION }); } catch (e) {}
 askName(r, email);
 })
 .catch(function () { fail('Something went wrong. Please try again.'); });
